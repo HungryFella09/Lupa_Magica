@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://d0i74eqirfb4g"]
 
 [ext_resource type="Script" uid="uid://brrggqlbf3p55" path="res://rotatable_square.gd" id="1_u3s50"]
+[ext_resource type="Script" uid="uid://b1h2ga87vsqyu" path="res://answer_circle.gd" id="2_jo2xi"]
 
 [node name="DemoScene" type="Node2D" unique_id=1252466363]
-position = Vector2(605, 269)
+position = Vector2(733, 348)
 
 [node name="RotateLeftButton" type="Button" parent="." unique_id=208729012]
 offset_left = 155.0
 offset_top = 194.0
 offset_right = 255.0
 offset_bottom = 224.0
+metadata/_edit_use_anchors_ = true
 
 [node name="RotateRightButton" type="Button" parent="." unique_id=141179851]
 offset_left = -248.0
@@ -17,6 +19,10 @@ offset_top = 196.0
 offset_right = -148.0
 offset_bottom = 222.0
 metadata/_edit_use_anchors_ = true
+
+[node name="AnswerCircle" type="Node2D" parent="." unique_id=2060070297]
+position = Vector2(-383, -135)
+script = ExtResource("2_jo2xi")
 
 [node name="RotatableSquare" type="Node2D" parent="." unique_id=667235014]
 script = ExtResource("1_u3s50")
