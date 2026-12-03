@@ -11,15 +11,11 @@ signal rotated(quadrant_colors: Array[Color])
 
 var _tween: Tween
 var _target_angle_deg: float = 0.0
-# Logical order of colors clockwise starting at Top-Left: [TL, TR, BR, BL]
 var _colors_cw: Array[Color] = []
 
 func _ready() -> void:
 	set_colors([
-		top_left.color,
-		top_right.color,
-		bottom_right.color,
-		bottom_left.color
+		Color.RED, Color.BLUE, Color.ORANGE, Color.GREEN
 	])
 
 func set_colors(cw_colors: Array[Color]) -> void:
@@ -31,14 +27,12 @@ func set_colors(cw_colors: Array[Color]) -> void:
 
 func rotate_cw() -> void:
 	_step_rotation(90.0)
-	# Rotating clockwise shifts the clockwise array to the right by 1
 	var last: Color = _colors_cw.pop_back()
 	_colors_cw.push_front(last)
 	rotated.emit(get_colors_cw())
 
 func rotate_ccw() -> void:
 	_step_rotation(-90.0)
-	# Rotating counter-clockwise shifts the clockwise array to the left by 1
 	var first: Color = _colors_cw.pop_front()
 	_colors_cw.push_back(first)
 	rotated.emit(get_colors_cw())
