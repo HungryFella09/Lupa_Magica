@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d0i74eqirfb4g" path="res://rotatable_square.tscn" id="1_2sur5"]
 [ext_resource type="PackedScene" uid="uid://ddynmonr0ckjg" path="res://magnifier.tscn" id="2_1dc8f"]
+[ext_resource type="Script" path="res://answer_checker.gd" id="3_check"]
 
 [node name="TestMagnifier" type="Node2D" unique_id=1369348273]
 
@@ -9,3 +10,10 @@
 
 [node name="Magnifier" parent="." unique_id=1699373420 instance=ExtResource("2_1dc8f")]
 position = Vector2(350, 400)
+
+[node name="AnswerChecker" type="Node2D" parent="." node_paths=PackedStringArray("magnifier", "square", "answer_circle")]
+position = Vector2(1120, 420)
+script = ExtResource("3_check")
+magnifier = NodePath("../Magnifier")
+square = NodePath("../DemoScene/RotatableSquare")
+answer_circle = NodePath("../DemoScene/AnswerCircle")
