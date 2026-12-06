@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ddynmonr0ckjg"]
+
+[ext_resource type="Script" uid="uid://cikj2yjw0f4vn" path="res://magnifier.gd" id="1_hjqs8"]
+[ext_resource type="Texture2D" uid="uid://td7aedgbktsf" path="res://assets/magnifier (1).png" id="2_di1wn"]
+
+[node name="Magnifier" type="Node2D" unique_id=1699373420]
+z_index = 10
+script = ExtResource("1_hjqs8")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=739868748]
+show_behind_parent = true
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_di1wn")
+centered = false
+offset = Vector2(-935, -550)
