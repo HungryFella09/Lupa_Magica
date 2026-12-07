@@ -54,3 +54,7 @@ func _apply_colors_to_rects() -> void:
 	top_right.color = _colors_cw[1]
 	bottom_right.color = _colors_cw[2]
 	bottom_left.color = _colors_cw[3]
+
+
+func _on_texture_rotate_ccw_button_pressed() -> void:
+	pass # Replace with function body.

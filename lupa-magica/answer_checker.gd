@@ -11,7 +11,8 @@ signal checked(is_correct: bool)
 @export var answer_circle: Node2D
 
 @export var button_radius: float = 45.0
-@export var button_color: Color = Color(0.35, 0.45, 0.95)
+@export var button_color: Color = Color("859e4b")
+@export var button_outline_color: Color = Color("1c3718")
 ## Unde apare bifa / X-ul, relativ la buton.
 @export var feedback_offset: Vector2 = Vector2(0, -150)
 @export var feedback_radius: float = 60.0
@@ -89,16 +90,16 @@ func _on_pressed() -> void:
 	var ok: bool = check_answer()
 	_show_feedback(ok)
 	checked.emit(ok)
+		
 
-
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, button_radius, button_color)
-	draw_arc(Vector2.ZERO, button_radius, 0.0, TAU, 48, Color.WHITE, 4.0, true)
-	# iconita de bifa pe buton
-	var s: float = button_radius * 0.45
-	draw_polyline(PackedVector2Array([
-		Vector2(-s, 0.0), Vector2(-s * 0.3, s * 0.7), Vector2(s, -s * 0.6)
-	]), Color.WHITE, 7.0, true)
+#func _draw() -> void:
+	#draw_circle(Vector2.ZERO, button_radius, button_color)
+	#draw_arc(Vector2.ZERO, button_radius, 0.0, TAU, 48, button_outline_color, 4.0, true)
+	## iconita de bifa pe buton
+	#var s: float = button_radius * 0.45
+	#draw_polyline(PackedVector2Array([
+		#Vector2(-s, 0.0), Vector2(-s * 0.3, s * 0.7), Vector2(s, -s * 0.6)
+	#]), button_outline_color, 7.0, true)
 
 
 # ---------- Raspuns vizual (bifa / X) ----------

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://td7aedgbktsf"
-path="res://.godot/imported/magnifier (1).png-b80b6ac4802071d3be6669af716ce0de.ctex"
+uid="uid://bywh3uavrerra"
+path="res://.godot/imported/rotate_cw_button_clicked.png-494555206e0d682ac6406fc47d57c67e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/magnifier (1).png"
-dest_files=["res://.godot/imported/magnifier (1).png-b80b6ac4802071d3be6669af716ce0de.ctex"]
+source_file="res://assets/rotate_cw_button_clicked.png"
+dest_files=["res://.godot/imported/rotate_cw_button_clicked.png-494555206e0d682ac6406fc47d57c67e.ctex"]
 
 [params]
 
