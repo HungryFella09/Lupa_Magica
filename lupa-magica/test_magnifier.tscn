@@ -1,19 +1,55 @@
 [gd_scene format=3 uid="uid://c7dmayi7b3row"]
 
+[ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="1_1jv5l"]
 [ext_resource type="PackedScene" uid="uid://d0i74eqirfb4g" path="res://rotatable_square.tscn" id="1_2sur5"]
 [ext_resource type="PackedScene" uid="uid://ddynmonr0ckjg" path="res://magnifier.tscn" id="2_1dc8f"]
-[ext_resource type="Script" path="res://answer_checker.gd" id="3_check"]
+[ext_resource type="Script" uid="uid://baa2nuv6fhd4p" path="res://answer_checker.gd" id="3_check"]
+[ext_resource type="Texture2D" uid="uid://cd1tqa1fp0jcu" path="res://assets/pisica.png" id="5_lq7hs"]
+[ext_resource type="Texture2D" uid="uid://3bhvto6afnud" path="res://assets/bubble.png" id="6_tap7o"]
+[ext_resource type="Texture2D" uid="uid://vw3dor3otbs8" path="res://assets/check_button.png" id="7_ah5ku"]
+[ext_resource type="Texture2D" uid="uid://dlhfh7junwg6f" path="res://assets/check_button_clicked.png" id="8_weafg"]
 
 [node name="TestMagnifier" type="Node2D" unique_id=1369348273]
 
+[node name="BackgroundTextureRect" type="TextureRect" parent="." unique_id=1683717538]
+offset_right = 1280.0
+offset_bottom = 800.0
+texture = ExtResource("1_1jv5l")
+
+[node name="BubbleTextureRect" type="TextureRect" parent="." unique_id=1038063454]
+offset_left = 4.0
+offset_top = -23.0
+offset_right = 543.0
+offset_bottom = 489.0
+texture = ExtResource("6_tap7o")
+
 [node name="DemoScene" parent="." unique_id=1252466363 instance=ExtResource("1_2sur5")]
+position = Vector2(1061, 323)
 
 [node name="Magnifier" parent="." unique_id=1699373420 instance=ExtResource("2_1dc8f")]
-position = Vector2(350, 400)
+position = Vector2(774, 691)
+rotation = 1.5707964
 
-[node name="AnswerChecker" type="Node2D" parent="." node_paths=PackedStringArray("magnifier", "square", "answer_circle")]
-position = Vector2(1120, 420)
+[node name="AnswerChecker" type="Node2D" parent="." unique_id=1674720991 node_paths=PackedStringArray("magnifier", "square", "answer_circle")]
+position = Vector2(1137, 691)
 script = ExtResource("3_check")
 magnifier = NodePath("../Magnifier")
 square = NodePath("../DemoScene/RotatableSquare")
 answer_circle = NodePath("../DemoScene/AnswerCircle")
+
+[node name="CatTextureRect" type="TextureRect" parent="." unique_id=68218950]
+offset_left = -27.0
+offset_top = 302.0
+offset_right = 391.0
+offset_bottom = 720.0
+texture = ExtResource("5_lq7hs")
+
+[node name="CheckTextureButton" type="TextureButton" parent="." unique_id=1593440863]
+offset_left = 1081.0
+offset_top = 632.0
+offset_right = 1201.0
+offset_bottom = 752.0
+texture_normal = ExtResource("7_ah5ku")
+texture_pressed = ExtResource("8_weafg")
+
+[connection signal="pressed" from="CheckTextureButton" to="AnswerChecker" method="_on_pressed"]

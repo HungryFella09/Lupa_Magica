@@ -1,55 +1,75 @@
 [gd_scene format=3 uid="uid://d0i74eqirfb4g"]
 
+[ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="1_6wp4x"]
 [ext_resource type="Script" uid="uid://brrggqlbf3p55" path="res://rotatable_square.gd" id="1_u3s50"]
 [ext_resource type="Script" uid="uid://b1h2ga87vsqyu" path="res://answer_circle.gd" id="2_jo2xi"]
+[ext_resource type="Texture2D" uid="uid://d0v0136uhbitf" path="res://assets/rotate_cw_button.png" id="3_cp3gt"]
+[ext_resource type="Texture2D" uid="uid://bywh3uavrerra" path="res://assets/rotate_cw_button_clicked.png" id="4_6wp4x"]
+[ext_resource type="Texture2D" uid="uid://dtxrltmiw2xfj" path="res://assets/rotate_ccw_button.png" id="5_3fo6k"]
+[ext_resource type="Texture2D" uid="uid://bl33vgydnex7m" path="res://assets/rotate_ccw_button_clicked.png" id="6_1nxlv"]
 
-[node name="DemoScene" type="Node2D" unique_id=1252466363]
+[node name="SquareScene" type="Node2D" unique_id=1252466363]
 position = Vector2(733, 348)
 
-[node name="RotateLeftButton" type="Button" parent="." unique_id=208729012]
-offset_left = 155.0
-offset_top = 194.0
-offset_right = 255.0
-offset_bottom = 224.0
-metadata/_edit_use_anchors_ = true
-
-[node name="RotateRightButton" type="Button" parent="." unique_id=141179851]
-offset_left = -248.0
-offset_top = 196.0
-offset_right = -148.0
-offset_bottom = 222.0
-metadata/_edit_use_anchors_ = true
+[node name="TextureRect" type="TextureRect" parent="." unique_id=331379559]
+offset_left = -595.0
+offset_top = -229.0
+offset_right = 248.0
+offset_bottom = 296.0
+texture = ExtResource("1_6wp4x")
 
 [node name="AnswerCircle" type="Node2D" parent="." unique_id=2060070297]
-position = Vector2(-383, -135)
+position = Vector2(-788, -130)
 script = ExtResource("2_jo2xi")
 
 [node name="RotatableSquare" type="Node2D" parent="." unique_id=667235014]
+position = Vector2(-173, -21)
 script = ExtResource("1_u3s50")
 
 [node name="TopRight" type="ColorRect" parent="RotatableSquare" unique_id=728305388]
-offset_top = -150.0
-offset_right = 150.0
+offset_left = -1.0
+offset_top = -120.0
+offset_right = 119.0
 color = Color(0.15189332, 0.45601416, 1, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="BottomRight" type="ColorRect" parent="RotatableSquare" unique_id=1440070947]
-offset_right = 150.0
-offset_bottom = 150.0
+offset_left = -1.0
+offset_right = 119.0
+offset_bottom = 120.0
 color = Color(0.94326943, 0.41735435, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="BottomLeft" type="ColorRect" parent="RotatableSquare" unique_id=1385770038]
-offset_left = -150.0
-offset_bottom = 150.0
+offset_left = -121.0
+offset_right = -1.0
+offset_bottom = 120.0
 color = Color(0.2741095, 0.8119632, 3.85046e-07, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="TopLeft" type="ColorRect" parent="RotatableSquare" unique_id=933782666]
-offset_left = -150.0
-offset_top = -150.0
+offset_left = -121.0
+offset_top = -120.0
+offset_right = -1.0
 color = Color(0.92511827, 0, 0.23038158, 1)
 metadata/_edit_use_anchors_ = true
 
-[connection signal="pressed" from="RotateLeftButton" to="RotatableSquare" method="rotate_ccw"]
-[connection signal="pressed" from="RotateRightButton" to="RotatableSquare" method="rotate_cw"]
+[node name="TextureRotateCwButton" type="TextureButton" parent="." unique_id=583217963]
+offset_left = -152.0
+offset_top = 140.0
+offset_right = -52.0
+offset_bottom = 240.0
+texture_normal = ExtResource("3_cp3gt")
+texture_pressed = ExtResource("4_6wp4x")
+stretch_mode = 0
+
+[node name="TextureRotateCcwButton" type="TextureButton" parent="." unique_id=1015276561]
+offset_left = -293.0
+offset_top = 138.0
+offset_right = -193.0
+offset_bottom = 238.0
+texture_normal = ExtResource("5_3fo6k")
+texture_pressed = ExtResource("6_1nxlv")
+
+[connection signal="pressed" from="TextureRotateCwButton" to="RotatableSquare" method="rotate_cw"]
+[connection signal="pressed" from="TextureRotateCcwButton" to="RotatableSquare" method="rotate_ccw"]
