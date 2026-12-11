@@ -7,6 +7,7 @@ signal dropped(global_pos: Vector2)
 @export var lens_radius_in_png: float = 295
 @export var debug_draw: bool = true
 @onready var sprite: Sprite2D = $sprite
+@export var handle: Rect2 = Rect2(480, 980, 240, 920) #the pixels of the handle based on the picture
 var _dragging: bool = false
 var _locked: bool = false
 var _grab_offset: Vector2 = Vector2.ZERO
@@ -33,6 +34,11 @@ func is_dragging() -> bool:
 
 func reset_position() -> void:
 	global_position = _start_position
+	
+func is_on_handle(mouse) -> bool:
+	var p: Vector2 = sprite.to_local(mouse) - sprite.offset
+	return handle.has_point(p)
+
 
 #drag and drop part
 func _input(event: InputEvent) -> void:
@@ -43,7 +49,7 @@ func _input(event: InputEvent) -> void:
 		var mouse: Vector2 = get_global_mouse_position()
 		print("CLICK | mouse=", mouse, " pos=", global_position, " dist=", mouse.distance_to(global_position), " radius=", get_lens_radius())
 		if event.pressed:
-			if mouse.distance_to(global_position) <= get_lens_radius():
+			if mouse.distance_to(global_position) <= get_lens_radius() or is_on_handle(mouse):
 				_dragging = true
 				_grab_offset = global_position - mouse
 				drag_started.emit()
