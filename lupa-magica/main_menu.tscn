@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dydtqqay12xl1"]
+
+[ext_resource type="Texture2D" uid="uid://buub34vlf3c5b" path="res://assets/menu_screen.png" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://bp5dys41vn23b" path="res://main_menu.gd" id="1_fu7sn"]
+
+[node name="Control" type="Control" unique_id=587306533]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fu7sn")
+
+[node name="Bkg" type="Sprite2D" parent="." unique_id=357643783]
+position = Vector2(639.5, 402.5)
+scale = Vector2(1.0257813, 1.01875)
+texture = ExtResource("1_7vrkn")
+
+[node name="MenuScreen" type="Sprite2D" parent="." unique_id=732937772]
+position = Vector2(617.00006, 401.00003)
+scale = Vector2(1.9744339, 1.5914322)
+texture = ExtResource("1_06t4h")
+
+[node name="Label" type="Label" parent="." unique_id=425937875]
+layout_mode = 0
+offset_left = 299.0001
+offset_top = 98.00001
+offset_right = 397.0001
+offset_bottom = 121.00001
+scale = Vector2(6.5603504, 6.123858)
+text = "Lupa magica"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1819727121]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 422.0
+offset_right = 545.0
+offset_bottom = 580.0
+scale = Vector2(2.52, 1.8)
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=37058518]
+layout_mode = 2
+text = "Play"
+clip_text = true
+icon_alignment = 1
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1752585798]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
