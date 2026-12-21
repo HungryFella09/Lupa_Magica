@@ -41,11 +41,18 @@ func generate_expression(
 		first = 1 + randi() % max_result if current_result == -1 else current_result
 		while first >= max_result:
 			first = 1 + randi() % max_result # daca generam deja rezultatul maxim intra in loop infinit ca nu il lasam sa puna zerouri
-	var next:int=10 #urmatoru care trece peste ordin de la primu numar (util pt adunare)
+	
+	var next: int = 10
 	if addition:
-		while next < first: # 5+5 sau 6+4 sau 14+6 is ok presupun
+		while next <= first:
 			next += 10
-	var second:int = 1 + randi() % (next-first) if addition else 1 + randi() % abs(next-10-first) #sa nu dam de scadere peste ordin ex:13-5
+	var max_second: int = (next - first) if addition else abs(next - 10 - first)
+	if max_second <= 0:
+		addition = not addition
+		sign = " + " if addition else " - "
+		max_second = (next - first) if addition else max(1, abs(next - 10 - first))
+	var second: int = 1 + randi() % max_second
+	
 	if operands == 1:
 		if current_result == -1:
 			push_error("Cumva s-a generat o expresie cu un singur numar")
@@ -68,11 +75,12 @@ func check_result() -> bool:
 	if numeric != expected_result:
 		print("Utilziatorul a introdus %d,diferit de rezultatul asteptat: %d" % [numeric,expected_result])
 	return numeric == expected_result
-
+	
 func _on_button_pressed() -> void:
 	if check_result():
-		Game.start_level()
-
+		Game.on_math_finished()
+	else:
+		Game.register_mistake()
 
 func _on_ready() -> void:
 	generate_operation()
