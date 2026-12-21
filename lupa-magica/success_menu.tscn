@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://1x6uvfmo1avx"]
+
+[ext_resource type="Script" uid="uid://c4ckqwhqsnp1y" path="res://success_menu.gd" id="1_8xsmd"]
+[ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="2_2ds64"]
+[ext_resource type="Texture2D" uid="uid://ltw0lu6ypmu7" path="res://assets/success_menu.png" id="3_0vcv8"]
+
+[node name="SuccessMenu" type="Control" unique_id=226395658]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8xsmd")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1941573446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2ds64")
+expand_mode = 1
+
+[node name="MenuPanel" type="TextureRect" parent="Background" unique_id=1529124448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 345.0
+offset_top = 99.0
+offset_right = -321.0
+offset_bottom = -87.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0vcv8")
+expand_mode = 1
+
+[node name="FishLabel" type="Label" parent="Background/MenuPanel" unique_id=1288155708]
+layout_mode = 0
+offset_left = 391.0
+offset_top = 148.0
+offset_right = 571.0
+offset_bottom = 236.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+
+[node name="HomeButton" type="Button" parent="Background/MenuPanel" unique_id=766707673]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 318.0
+offset_right = 507.0
+offset_bottom = 514.0
+
+[connection signal="pressed" from="Background/MenuPanel/HomeButton" to="." method="_on_home_button_pressed"]

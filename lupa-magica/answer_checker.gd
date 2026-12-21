@@ -90,7 +90,11 @@ func _on_pressed() -> void:
 	var ok: bool = check_answer()
 	_show_feedback(ok)
 	checked.emit(ok)
-		
+	if ok:
+		await get_tree().create_timer(1.5).timeout
+		Game.on_level_finished()
+	else:
+		Game.register_mistake()
 
 #func _draw() -> void:
 	#draw_circle(Vector2.ZERO, button_radius, button_color)

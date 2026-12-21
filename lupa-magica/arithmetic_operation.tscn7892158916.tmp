@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://rj1btpfd3dex"]
+
+[ext_resource type="Script" uid="uid://btsuacip56l3e" path="res://arithmetic_operation.gd" id="1_gmhh3"]
+[ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="1_o2fdt"]
+[ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="2_114ae"]
+
+[node name="MathCheck" type="Node2D" unique_id=2129573865]
+script = ExtResource("1_gmhh3")
+current_level = null
+
+[node name="Bkg" type="Sprite2D" parent="." unique_id=1971352365]
+position = Vector2(643, 398)
+texture = ExtResource("1_o2fdt")
+
+[node name="WoodTexture" type="Sprite2D" parent="." unique_id=1405132994]
+position = Vector2(655, 404)
+scale = Vector2(3.3813684, 2.1542785)
+texture = ExtResource("2_114ae")
+
+[node name="Output" type="Label" parent="." unique_id=748767775]
+offset_left = 196.0
+offset_top = 203.0
+offset_right = 265.0
+offset_bottom = 226.0
+scale = Vector2(13.000245, 3.7407713)
+
+[node name="AnswerInput" type="LineEdit" parent="." unique_id=1842440268]
+offset_left = 262.00003
+offset_top = 530.0
+offset_right = 331.00003
+offset_bottom = 561.0
+scale = Vector2(9.56, 1.7599988)
+
+[node name="Button" type="Button" parent="." unique_id=581521661]
+offset_left = 999.0
+offset_top = 525.0
+offset_right = 1016.0
+offset_bottom = 556.0
+scale = Vector2(4.310496, 2.2961617)
+text = "x"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

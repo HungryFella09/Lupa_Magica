@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Lupa_Magica"
-run/main_scene="uid://c7dmayi7b3row"
+run/main_scene="uid://dydtqqay12xl1"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Game="*uid://df2yknbdf8wq4"
 
 [display]
 
