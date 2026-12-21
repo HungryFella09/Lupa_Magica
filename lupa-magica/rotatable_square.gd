@@ -14,9 +14,12 @@ var _target_angle_deg: float = 0.0
 var _colors_cw: Array[Color] = []
 
 func _ready() -> void:
-	set_colors([
-		Color.RED, Color.BLUE, Color.ORANGE, Color.GREEN
-	])
+	randomize_colors()
+
+func randomize_colors() -> void:
+	var pool: Array[Color] = Game.PALETTE.duplicate()
+	pool.shuffle()
+	set_colors([pool[0], pool[1], pool[2], pool[3]])
 
 func set_colors(cw_colors: Array[Color]) -> void:
 	if cw_colors.size() != 4:

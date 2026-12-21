@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="1_6wp4x"]
 [ext_resource type="Script" uid="uid://brrggqlbf3p55" path="res://rotatable_square.gd" id="1_u3s50"]
-[ext_resource type="Script" uid="uid://b1h2ga87vsqyu" path="res://answer_circle.gd" id="2_jo2xi"]
 [ext_resource type="Texture2D" uid="uid://d0v0136uhbitf" path="res://assets/rotate_cw_button.png" id="3_cp3gt"]
 [ext_resource type="Texture2D" uid="uid://bywh3uavrerra" path="res://assets/rotate_cw_button_clicked.png" id="4_6wp4x"]
 [ext_resource type="Texture2D" uid="uid://dtxrltmiw2xfj" path="res://assets/rotate_ccw_button.png" id="5_3fo6k"]
@@ -17,10 +16,6 @@ offset_top = -229.0
 offset_right = 248.0
 offset_bottom = 296.0
 texture = ExtResource("1_6wp4x")
-
-[node name="AnswerCircle" type="Node2D" parent="." unique_id=2060070297]
-position = Vector2(-788, -130)
-script = ExtResource("2_jo2xi")
 
 [node name="RotatableSquare" type="Node2D" parent="." unique_id=667235014]
 position = Vector2(-173, -21)

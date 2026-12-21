@@ -9,6 +9,16 @@ var total_stars: int = 0
 var last_level_stars: int = 0
 var last_fish_earned: int = 0
 var total_fish: int = 0
+const PALETTE: Array[Color] = [
+	Color("e63946"),
+	Color("2a9d8f"),
+	Color("f8a04eff"),
+	Color("4d2ee0ff"),
+	Color("f2cb37ff"),
+	Color("9b5de5"),
+	Color("ff66b2"),
+	Color("009137ff"),
+]
 
 func start_game() -> void:
 	current_level = 1
