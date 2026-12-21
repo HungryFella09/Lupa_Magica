@@ -69,11 +69,12 @@ func check_answer() -> bool:
 ## Foloseste transformarea fiecarui ColorRect, deci tine cont de rotatie.
 func _square_color_at(global_point: Vector2) -> Variant:
 	for sq in squares:
-		if not sq or not sq.visible:
+		if not sq or not sq.is_visible_in_tree():
 			continue
 		for child in sq.get_children():
 			if child is ColorRect:
 				var rect: ColorRect = child
+				if not rect.is_visible_in_tree(): continue
 				var local: Vector2 = rect.get_global_transform().affine_inverse() * global_point
 				if Rect2(Vector2.ZERO, rect.size).has_point(local):
 					return rect.color

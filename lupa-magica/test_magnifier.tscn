@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://vw3dor3otbs8" path="res://assets/check_button.png" id="7_ah5ku"]
 [ext_resource type="Texture2D" uid="uid://dlhfh7junwg6f" path="res://assets/check_button_clicked.png" id="8_weafg"]
 [ext_resource type="Script" uid="uid://b1h2ga87vsqyu" path="res://answer_circle.gd" id="10_4b863"]
+[ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="10_pv522"]
 
 [node name="TestMagnifier" type="Node2D" unique_id=1369348273]
 script = ExtResource("1_p6m5l")
@@ -25,9 +26,6 @@ offset_top = -23.0
 offset_right = 543.0
 offset_bottom = 489.0
 texture = ExtResource("6_tap7o")
-
-[node name="Square" parent="." unique_id=1252466363 instance=ExtResource("1_2sur5")]
-position = Vector2(1061, 323)
 
 [node name="Magnifier" parent="." unique_id=1699373420 instance=ExtResource("2_1dc8f")]
 position = Vector2(774, 691)
@@ -57,5 +55,18 @@ texture_pressed = ExtResource("8_weafg")
 [node name="AnswerCircle" type="Node2D" parent="." unique_id=575645447]
 position = Vector2(271, 202)
 script = ExtResource("10_4b863")
+
+[node name="SquaresBoard" type="TextureRect" parent="." unique_id=136661325]
+offset_left = 462.0
+offset_top = 57.0
+offset_right = 1305.0
+offset_bottom = 582.0
+texture = ExtResource("10_pv522")
+
+[node name="Square" parent="SquaresBoard" unique_id=1252466363 instance=ExtResource("1_2sur5")]
+position = Vector2(477, 231)
+
+[node name="Square2" parent="SquaresBoard" unique_id=1427572385 instance=ExtResource("1_2sur5")]
+position = Vector2(716, 231)
 
 [connection signal="pressed" from="CheckTextureButton" to="AnswerChecker" method="_on_pressed"]

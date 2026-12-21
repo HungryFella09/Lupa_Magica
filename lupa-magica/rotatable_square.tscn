@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://d0i74eqirfb4g"]
 
-[ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="1_6wp4x"]
 [ext_resource type="Script" uid="uid://brrggqlbf3p55" path="res://rotatable_square.gd" id="1_u3s50"]
 [ext_resource type="Texture2D" uid="uid://d0v0136uhbitf" path="res://assets/rotate_cw_button.png" id="3_cp3gt"]
 [ext_resource type="Texture2D" uid="uid://bywh3uavrerra" path="res://assets/rotate_cw_button_clicked.png" id="4_6wp4x"]
@@ -9,13 +8,6 @@
 
 [node name="SquareScene" type="Node2D" unique_id=1252466363]
 position = Vector2(733, 348)
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=331379559]
-offset_left = -595.0
-offset_top = -229.0
-offset_right = 248.0
-offset_bottom = 296.0
-texture = ExtResource("1_6wp4x")
 
 [node name="RotatableSquare" type="Node2D" parent="." unique_id=667235014]
 position = Vector2(-173, -21)
