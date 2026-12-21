@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dyvdt2vc8sx3g"]
+
+[ext_resource type="Script" uid="uid://bc224xxr2w04e" path="res://score_menu.gd" id="1_a1oyn"]
+[ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="2_km308"]
+[ext_resource type="Texture2D" uid="uid://dcq4v5dtiptg3" path="res://assets/score_menu.png" id="2_svgjt"]
+[ext_resource type="Texture2D" uid="uid://ddk0kyy41n8v7" path="res://assets/golden_star.png" id="4_jgfxn"]
+
+[node name="ScoreMenu" type="Control" unique_id=814062638]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a1oyn")
+metadata/_edit_horizontal_guides_ = [-69.0]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1183968165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_km308")
+expand_mode = 1
+
+[node name="StarPanel" type="TextureRect" parent="Background" unique_id=161651764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 345.0
+offset_top = 85.0
+offset_right = -319.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_svgjt")
+expand_mode = 1
+
+[node name="Star1" type="TextureRect" parent="Background/StarPanel" unique_id=552348344]
+layout_mode = 1
+offset_left = -86.0
+offset_top = 127.0
+offset_right = 345.0
+offset_bottom = 358.0
+texture = ExtResource("4_jgfxn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Background/StarPanel" unique_id=1074140030]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 263.0
+offset_top = 129.0
+offset_right = 685.0
+offset_bottom = 359.0
+texture = ExtResource("4_jgfxn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Background/StarPanel" unique_id=202089777]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 167.0
+offset_top = 51.0
+offset_right = 439.0
+offset_bottom = 326.0
+texture = ExtResource("4_jgfxn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextButton" type="Button" parent="Background/StarPanel" unique_id=2145570222]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 356.0
+offset_right = 495.0
+offset_bottom = 543.0
+
+[connection signal="pressed" from="Background/StarPanel/NextButton" to="." method="_on_next_button_pressed"]
