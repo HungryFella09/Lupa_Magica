@@ -6,4 +6,4 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_cat_button_pressed() -> void:
-	pass # TODO: customize cat menu
+	get_tree().change_scene_to_file("res://inventory.tscn")

@@ -8,7 +8,6 @@ var mistakes_in_level: int = 0
 var total_stars: int = 0
 var last_level_stars: int = 0
 var last_fish_earned: int = 0
-var total_fish: int = 0
 const PALETTE: Array[Color] = [
 	Color("e63946"),
 	Color("2a9d8f"),
@@ -56,5 +55,5 @@ func start_next_step() -> void:
 		get_tree().change_scene_to_file("res://test_magnifier.tscn")
 	else:
 		last_fish_earned = total_stars * fish_multiplier
-		total_fish += last_fish_earned
+		Inventory.add_fish(last_fish_earned)
 		get_tree().change_scene_to_file("res://success_menu.tscn")
