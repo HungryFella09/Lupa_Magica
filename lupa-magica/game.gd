@@ -1,7 +1,7 @@
 extends Node
 
 @export var max_level: int = 3
-@export var fish_multiplier: int = 5
+@export var fish_multiplier: int = 1
 
 var current_level: int = 1
 var mistakes_in_level: int = 0
