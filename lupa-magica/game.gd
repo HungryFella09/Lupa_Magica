@@ -1,7 +1,7 @@
 extends Node
 
 @export var max_level: int = 3
-@export var fish_multiplier: int = 5
+@export var fish_multiplier: int = 1
 
 var current_level: int = 1
 var mistakes_in_level: int = 0
@@ -9,6 +9,16 @@ var total_stars: int = 0
 var last_level_stars: int = 0
 var last_fish_earned: int = 0
 var total_fish: int = 0
+const PALETTE: Array[Color] = [
+	Color("e63946"),
+	Color("2a9d8f"),
+	Color("f8a04eff"),
+	Color("4d2ee0ff"),
+	Color("f2cb37ff"),
+	Color("9b5de5"),
+	Color("ff66b2"),
+	Color("009137ff"),
+]
 
 func start_game() -> void:
 	current_level = 1
@@ -22,14 +32,12 @@ func register_mistake() -> void:
 	mistakes_in_level += 1
 
 func calculate_stars() -> int:
-	if mistakes_in_level == 0:
+	if mistakes_in_level <= 1:
 		return 3
-	elif mistakes_in_level <= 2:
+	elif mistakes_in_level <= 3:
 		return 2
-	elif mistakes_in_level <= 6:
-		return 1
 	else:
-		return 0
+		return 1
 
 func on_level_finished() -> void:
 	get_tree().change_scene_to_file("res://arithmetic_operation.tscn")

@@ -75,9 +75,10 @@ stretch_mode = 5
 
 [node name="NextButton" type="Button" parent="Background/StarPanel" unique_id=2145570222]
 layout_mode = 0
-offset_left = 120.0
-offset_top = 356.0
-offset_right = 495.0
-offset_bottom = 543.0
+offset_left = 131.0
+offset_top = 372.0
+offset_right = 479.0
+offset_bottom = 535.0
+flat = true
 
 [connection signal="pressed" from="Background/StarPanel/NextButton" to="." method="_on_next_button_pressed"]

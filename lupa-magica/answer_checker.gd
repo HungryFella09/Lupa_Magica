@@ -7,7 +7,7 @@ extends Node2D
 signal checked(is_correct: bool)
 
 @export var magnifier: Magnifier
-@export var square: Node2D
+@export var squares: Array[Node2D] = []
 @export var answer_circle: Node2D
 
 @export var button_radius: float = 45.0
@@ -22,6 +22,7 @@ signal checked(is_correct: bool)
 var _feedback: Node2D
 var _feedback_ok: bool = false
 var _tween: Tween
+var _transitioning: bool = false
 
 
 func _ready() -> void:
@@ -41,20 +42,25 @@ func _ready() -> void:
 func check_answer() -> bool:
 	var expected: Array[Color] = answer_circle.get_colors()
 	var count: int = expected.size()
+	if count == 0:
+		return false
+		
 	var center: Vector2 = magnifier.get_lens_center()
 	var radius: float = magnifier.get_lens_radius()
 	var slice: float = TAU / float(count)
+	var is_horiz: bool = (count == 2 and answer_circle.has_method("is_split_horizontal") and answer_circle.is_split_horizontal())
+	var start_angle: float = 0.0 if is_horiz else -PI / 2.0
 
 	for i in range(count):
-		# Felia i incepe de sus (-90 grade) si merge in sensul acelor de ceas,
-		# exact ca in answer_circle.gd.
-		var mid_angle: float = -PI / 2.0 + (i + 0.5) * slice
+		var mid_angle: float = start_angle + (i + 0.5) * slice
 		for spread in [-0.3, 0.0, 0.3]:
 			var angle: float = mid_angle + spread * slice
 			for f in sample_radii:
 				var point: Vector2 = center + Vector2(cos(angle), sin(angle)) * radius * f
 				var color: Variant = _square_color_at(point)
 				if color == null or not (color as Color).is_equal_approx(expected[i]):
+					var found: String = "null" if color == null else (color as Color).to_html()
+					print("FAIL felia %d | asteptat: %s | gasit: %s | punct: %s | squares: %d" % [i, expected[i].to_html(), found, str(point), squares.size()])
 					return false
 	return true
 
@@ -62,14 +68,17 @@ func check_answer() -> bool:
 ## Culoarea patratului intr-un punct global, sau null daca punctul e in afara lui.
 ## Foloseste transformarea fiecarui ColorRect, deci tine cont de rotatie.
 func _square_color_at(global_point: Vector2) -> Variant:
-	for child in square.get_children():
-		if child is ColorRect:
-			var rect: ColorRect = child
-			var local: Vector2 = rect.get_global_transform().affine_inverse() * global_point
-			if Rect2(Vector2.ZERO, rect.size).has_point(local):
-				return rect.color
+	for sq in squares:
+		if not sq or not sq.is_visible_in_tree():
+			continue
+		for child in sq.get_children():
+			if child is ColorRect:
+				var rect: ColorRect = child
+				if not rect.is_visible_in_tree(): continue
+				var local: Vector2 = rect.get_global_transform().affine_inverse() * global_point
+				if Rect2(Vector2.ZERO, rect.size).has_point(local):
+					return rect.color
 	return null
-
 
 # ---------- Buton ----------
 
@@ -81,7 +90,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_pressed() -> void:
-	if magnifier.is_dragging():
+	if _transitioning or magnifier.is_dragging():
 		return
 	var press: Tween = create_tween()
 	press.tween_property(self, "scale", Vector2(0.9, 0.9), 0.06)
@@ -91,6 +100,8 @@ func _on_pressed() -> void:
 	_show_feedback(ok)
 	checked.emit(ok)
 	if ok:
+		_transitioning = true
+		magnifier.set_locked(true)
 		await get_tree().create_timer(1.5).timeout
 		Game.on_level_finished()
 	else:
