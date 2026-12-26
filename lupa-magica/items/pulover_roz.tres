@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3]
+
+[ext_resource type="Script" uid="uid://bjl8r12uexyaq" path="res://shop_item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cfm7v5uosbcq0" path="res://assets/Cat_clothes/Untitled196_20261216191040.png" id="2_layer"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pulover_roz"
+display_name = "Pulover roz"
+category = 0
+price = 25
+layer = ExtResource("2_layer")

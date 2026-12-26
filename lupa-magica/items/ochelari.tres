@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3]
+
+[ext_resource type="Script" uid="uid://bjl8r12uexyaq" path="res://shop_item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b681b0xa5knhi" path="res://assets/Cat_clothes/Untitled196_20261216191839.png" id="2_layer"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ochelari"
+display_name = "Ochelari de soare"
+category = 1
+price = 30
+layer = ExtResource("2_layer")

@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shop_slot.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c52byev6rjmca" path="res://assets/Untitled192_20261215230916.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://cqgj2m3muf6rl" path="res://assets/Untitled192_20261215231417.png" id="3_lock"]
+[ext_resource type="Texture2D" uid="uid://vw3dor3otbs8" path="res://assets/check_button.png" id="4_check"]
+[ext_resource type="FontFile" uid="uid://cyrpy6pksj0kr" path="res://assets/fonts/matcha_world.ttf" id="5_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame"]
+atlas = ExtResource("2_frame")
+region = Rect2(120, 124, 763, 784)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lock"]
+atlas = ExtResource("3_lock")
+region = Rect2(358, 318, 301, 401)
+
+[node name="ShopSlot" type="TextureButton"]
+custom_minimum_size = Vector2(122, 126)
+texture_normal = SubResource("AtlasTexture_frame")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("1_script")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 102.0
+offset_bottom = 82.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 82.0
+offset_right = 104.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 24.0
+offset_right = 79.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WornIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 80.0
+offset_right = 80.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = ExtResource("4_check")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bnjmodmde3jy8" path="res://assets/MainMenuButton.png" id="3_menu"]
 [ext_resource type="FontFile" uid="uid://cyrpy6pksj0kr" path="res://assets/fonts/matcha_world.ttf" id="4_font"]
 [ext_resource type="Texture2D" uid="uid://cnp1ao1leojq7" path="res://assets/QuitButton.png" id="5_quit"]
-[ext_resource type="Texture2D" uid="uid://cd1tqa1fp0jcu" path="res://assets/pisica.png" id="6_cat"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play"]
 atlas = ExtResource("3_menu")
@@ -18,10 +17,6 @@ region = Rect2(178, 541, 607, 306)
 [sub_resource type="AtlasTexture" id="AtlasTexture_quit"]
 atlas = ExtResource("5_quit")
 region = Rect2(120, 124, 763, 784)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cat"]
-atlas = ExtResource("6_cat")
-region = Rect2(49, 30, 245, 303)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -112,24 +107,6 @@ texture_normal = SubResource("AtlasTexture_quit")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="CatButton" type="TextureButton" parent="."]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -300.0
-offset_right = -40.0
-offset_bottom = -40.0
-grow_horizontal = 0
-grow_vertical = 0
-texture_normal = SubResource("AtlasTexture_cat")
-ignore_texture_size = true
-stretch_mode = 5
-
 [connection signal="pressed" from="MenuPanel/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MenuPanel/ShopButton" to="." method="_on_shop_button_pressed"]
-[connection signal="pressed" from="CatButton" to="." method="_on_cat_button_pressed"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

@@ -3,9 +3,33 @@
 [ext_resource type="Script" path="res://inventory_menu.gd" id="1_5tt2m"]
 [ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="2_mrqgh"]
 [ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="3_0xmy5"]
-[ext_resource type="Texture2D" uid="uid://cd1tqa1fp0jcu" path="res://assets/pisica.png" id="4_qjyhv"]
-[ext_resource type="Texture2D" uid="uid://vw3dor3otbs8" path="res://assets/check_button.png" id="5_ormsd"]
-[ext_resource type="Texture2D" uid="uid://dlhfh7junwg6f" path="res://assets/check_button_clicked.png" id="6_ho8i8"]
+[ext_resource type="FontFile" uid="uid://cyrpy6pksj0kr" path="res://assets/fonts/matcha_world.ttf" id="8_font"]
+[ext_resource type="Texture2D" uid="uid://dqebcmmqmbe0t" path="res://assets/Untitled191_20261215225324.png" id="10_home"]
+[ext_resource type="Texture2D" uid="uid://cg1cr822niwx8" path="res://assets/Untitled195_20261216164652.png" id="10_shirt"]
+[ext_resource type="Texture2D" uid="uid://cx1vsk4q8d1bv" path="res://assets/Untitled194_20261216164408.png" id="10_hat"]
+[ext_resource type="Texture2D" uid="uid://6jdwg6fxm0kb" path="res://assets/Untitled185_20261211152710.png" id="10_cat"]
+[ext_resource type="Texture2D" uid="uid://cq4e6cyga63fj" path="res://assets/Untitled189_20261215224104.png" id="10_fish"]
+[ext_resource type="PackedScene" path="res://dressed_cat.tscn" id="11_dressed"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_home"]
+atlas = ExtResource("10_home")
+region = Rect2(74, 211, 798, 402)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shirt"]
+atlas = ExtResource("10_shirt")
+region = Rect2(74, 211, 798, 402)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hat"]
+atlas = ExtResource("10_hat")
+region = Rect2(74, 211, 798, 402)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cat"]
+atlas = ExtResource("10_cat")
+region = Rect2(74, 211, 798, 402)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fish"]
+atlas = ExtResource("10_fish")
+region = Rect2(34, 61, 1530, 782)
 
 [node name="Control" type="Control" unique_id=587306533]
 layout_mode = 3
@@ -31,23 +55,92 @@ position = Vector2(897.00006, 416)
 scale = Vector2(1.6874999, 1.6475)
 texture = ExtResource("3_0xmy5")
 
-[node name="Pisica" type="Sprite2D" parent="." unique_id=1109795045]
-position = Vector2(282, 463)
-scale = Vector2(1.3166666, 1.4250001)
-texture = ExtResource("4_qjyhv")
+[node name="DressedCat" parent="." instance=ExtResource("11_dressed")]
+position = Vector2(-555, 138)
+scale = Vector2(0.68, 0.68)
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=949029987]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 210.0
+offset_bottom = 122.0
+texture_normal = SubResource("AtlasTexture_home")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FishCounter" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 138.0
+offset_right = 1150.0
+offset_bottom = 198.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="FishIcon" type="TextureRect" parent="FishCounter"]
+custom_minimum_size = Vector2(118, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_fish")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FishLabel" type="Label" parent="FishCounter"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 48
+text = "0"
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 634.0
+offset_top = 204.0
+offset_right = 1160.0
+offset_bottom = 274.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ClothesTab" type="TextureButton" parent="Tabs"]
+custom_minimum_size = Vector2(139, 70)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_shirt")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HatsTab" type="TextureButton" parent="Tabs"]
+custom_minimum_size = Vector2(139, 70)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_hat")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ColorTab" type="TextureButton" parent="Tabs"]
+custom_minimum_size = Vector2(139, 70)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_cat")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ItemScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 284.0
+offset_right = 1172.0
+offset_bottom = 682.0
+horizontal_scroll_mode = 0
+
+[node name="Slots" type="GridContainer" parent="ItemScroll"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="ClickGuard" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.034
-anchor_top = 0.039
-anchor_right = 0.133
-anchor_bottom = 0.17600001
-offset_left = 0.47999573
-offset_top = -10.200001
-offset_right = -0.2400055
-offset_bottom = 0.19998169
-texture_normal = ExtResource("5_ormsd")
-texture_pressed = ExtResource("6_ho8i8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_back_button_pressed"]
