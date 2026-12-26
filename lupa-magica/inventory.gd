@@ -4,9 +4,11 @@ signal fish_changed(total: int)
 signal item_bought(item_id: String)
 signal outfit_changed
 
-const SAVE_PATH: String = "user://inventory.cfg"
+const SAVE_FILE: String = "inventory.cfg"
 const ITEMS_DIR: String = "res://items/"
 
+## Salvarea sta in folderul jocului. Daca acolo nu se poate scrie, in user://.
+var save_path: String = ""
 var total_fish: int = 0
 ## Se umple singura cu tot ce este in ITEMS_DIR.
 var available_items: Array[ShopItem] = []
@@ -15,9 +17,38 @@ var bought_items: Array[String] = []
 var outfit: Dictionary[int, String] = {}
 
 func _ready() -> void:
+	save_path = _find_save_dir().path_join(SAVE_FILE)
+	_move_old_save()
 	_load_items()
 	outfit = _default_outfit()
 	load_inventory()
+
+func _find_save_dir() -> String:
+	var dir: String = ""
+	if OS.has_feature("editor"):
+		dir = ProjectSettings.globalize_path("res://")
+	elif OS.has_feature("windows") or OS.has_feature("linux"):
+		dir = OS.get_executable_path().get_base_dir()
+	return dir if _can_write(dir) else "user://"
+
+func _can_write(dir: String) -> bool:
+	if dir.is_empty():
+		return false
+	var test_path: String = dir.path_join(".write_test")
+	var file: FileAccess = FileAccess.open(test_path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.close()
+	DirAccess.remove_absolute(test_path)
+	return true
+
+## Muta o singura data salvarea veche din user:// langa joc si o pastreaza ca .bak.
+func _move_old_save() -> void:
+	var old_path: String = "user://".path_join(SAVE_FILE)
+	if save_path == old_path or FileAccess.file_exists(save_path) or not FileAccess.file_exists(old_path):
+		return
+	if DirAccess.copy_absolute(old_path, save_path) == OK:
+		DirAccess.rename_absolute(old_path, old_path + ".bak")
 
 func _load_items() -> void:
 	for file_name: String in ResourceLoader.list_directory(ITEMS_DIR):
@@ -107,15 +138,15 @@ func save_inventory() -> void:
 	config.set_value("inventory", "total_fish", total_fish)
 	config.set_value("inventory", "bought_items", bought_items)
 	config.set_value("inventory", "outfit", outfit)
-	var error: Error = config.save(SAVE_PATH)
+	var error: Error = config.save(save_path)
 	if error != OK:
 		push_error("Could not save inventory: %s" % error_string(error))
 
 func load_inventory() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return
 	var config: ConfigFile = ConfigFile.new()
-	var error: Error = config.load(SAVE_PATH)
+	var error: Error = config.load(save_path)
 	if error != OK:
 		push_error("Could not load inventory: %s" % error_string(error))
 		return

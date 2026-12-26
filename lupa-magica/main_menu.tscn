@@ -18,7 +18,7 @@ region = Rect2(178, 541, 607, 306)
 atlas = ExtResource("5_quit")
 region = Rect2(120, 124, 763, 784)
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1407183230]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=832360702]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +39,7 @@ texture = ExtResource("2_bkg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1803203645]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -55,7 +55,7 @@ text = "Lupa Magica"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuPanel" type="TextureRect" parent="."]
+[node name="MenuPanel" type="TextureRect" parent="." unique_id=781871642]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -71,7 +71,7 @@ grow_vertical = 0
 texture = ExtResource("3_menu")
 expand_mode = 1
 
-[node name="PlayButton" type="TextureButton" parent="MenuPanel"]
+[node name="PlayButton" type="TextureButton" parent="MenuPanel" unique_id=1503484281]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.186
@@ -82,7 +82,7 @@ texture_normal = SubResource("AtlasTexture_play")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="ShopButton" type="TextureButton" parent="MenuPanel"]
+[node name="ShopButton" type="TextureButton" parent="MenuPanel" unique_id=828838311]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.178
@@ -93,7 +93,7 @@ texture_normal = SubResource("AtlasTexture_shop")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="QuitButton" type="TextureButton" parent="."]
+[node name="QuitButton" type="TextureButton" parent="." unique_id=1085516539]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

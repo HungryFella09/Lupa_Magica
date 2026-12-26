@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://shop_slot.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://c52byev6rjmca" path="res://assets/Untitled192_20261215230916.png" id="2_frame"]
 [ext_resource type="Texture2D" uid="uid://cqgj2m3muf6rl" path="res://assets/Untitled192_20261215231417.png" id="3_lock"]
-[ext_resource type="Texture2D" uid="uid://vw3dor3otbs8" path="res://assets/check_button.png" id="4_check"]
 [ext_resource type="FontFile" uid="uid://cyrpy6pksj0kr" path="res://assets/fonts/matcha_world.ttf" id="5_font"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_frame"]
@@ -14,12 +13,38 @@ region = Rect2(120, 124, 763, 784)
 atlas = ExtResource("3_lock")
 region = Rect2(358, 318, 301, 401)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outline"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.45, 0.85, 0.25, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="ShopSlot" type="TextureButton"]
 custom_minimum_size = Vector2(122, 126)
 texture_normal = SubResource("AtlasTexture_frame")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("1_script")
+
+[node name="WornOutline" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_outline")
 
 [node name="Icon" type="TextureRect" parent="."]
 layout_mode = 0
@@ -51,17 +76,6 @@ offset_right = 79.0
 offset_bottom = 72.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_lock")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="WornIcon" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 42.0
-offset_top = 80.0
-offset_right = 80.0
-offset_bottom = 118.0
-mouse_filter = 2
-texture = ExtResource("4_check")
 expand_mode = 1
 stretch_mode = 5
 

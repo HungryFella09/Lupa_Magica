@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 id = "tricou_albastru"
 display_name = "Tricou albastru"
 category = 0
-price = 15
+price = 3
 layer = ExtResource("2_layer")

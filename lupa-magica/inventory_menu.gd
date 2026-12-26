@@ -2,10 +2,11 @@ extends Control
 
 const SLOT_SCENE: PackedScene = preload("res://shop_slot.tscn")
 const CLICK_GUARD_TIME: float = 0.4
-const INACTIVE_TAB: Color = Color(0.6, 0.6, 0.6)
+## Nuanta calda, ca sa nu para blocate ca articolele cu lacat (care sunt gri).
+const INACTIVE_TAB: Color = Color(0.9, 0.72, 0.55)
 
 @onready var fish_label: Label = $FishCounter/FishLabel
-@onready var slots: GridContainer = $ItemScroll/Slots
+@onready var slots: GridContainer = $ItemScroll/Margin/Slots
 @onready var tabs: Dictionary[int, TextureButton] = {
 	ShopItem.Category.CLOTHES: $Tabs/ClothesTab,
 	ShopItem.Category.HATS: $Tabs/HatsTab,
@@ -16,6 +17,8 @@ const INACTIVE_TAB: Color = Color(0.6, 0.6, 0.6)
 func _ready() -> void:
 	for category: int in tabs:
 		tabs[category].pressed.connect(show_tab.bind(category))
+		HoverEffect.add_to(tabs[category])
+	HoverEffect.add_to($TextureButton)
 	Inventory.fish_changed.connect(_on_fish_changed)
 	Inventory.outfit_changed.connect(_refresh_slots)
 	_on_fish_changed(Inventory.total_fish)

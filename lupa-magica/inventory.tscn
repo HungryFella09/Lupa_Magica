@@ -123,13 +123,20 @@ stretch_mode = 5
 
 [node name="ItemScroll" type="ScrollContainer" parent="."]
 layout_mode = 0
-offset_left = 640.0
-offset_top = 284.0
+offset_left = 636.0
+offset_top = 280.0
 offset_right = 1172.0
-offset_bottom = 682.0
+offset_bottom = 684.0
 horizontal_scroll_mode = 0
 
-[node name="Slots" type="GridContainer" parent="ItemScroll"]
+[node name="Margin" type="MarginContainer" parent="ItemScroll"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Slots" type="GridContainer" parent="ItemScroll/Margin"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
