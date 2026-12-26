@@ -1,7 +1,7 @@
 extends Node
 
 @export var max_level: int = 3
-@export var fish_multiplier: int = 5
+@export var fish_multiplier: int = 1
 
 var current_level: int = 1
 var mistakes_in_level: int = 0
@@ -31,14 +31,12 @@ func register_mistake() -> void:
 	mistakes_in_level += 1
 
 func calculate_stars() -> int:
-	if mistakes_in_level == 0:
+	if mistakes_in_level <= 1:
 		return 3
-	elif mistakes_in_level <= 2:
+	elif mistakes_in_level <= 3:
 		return 2
-	elif mistakes_in_level <= 6:
-		return 1
 	else:
-		return 0
+		return 1
 
 func on_level_finished() -> void:
 	get_tree().change_scene_to_file("res://arithmetic_operation.tscn")
