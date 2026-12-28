@@ -3,6 +3,28 @@
 [ext_resource type="Script" uid="uid://btsuacip56l3e" path="res://arithmetic_operation.gd" id="1_gmhh3"]
 [ext_resource type="Texture2D" uid="uid://dgywuotbckxpa" path="res://assets/bkg.jpeg" id="1_o2fdt"]
 [ext_resource type="Texture2D" uid="uid://bqdyyp41ky2vo" path="res://assets/wood_texture.png" id="2_114ae"]
+[ext_resource type="Texture2D" uid="uid://swxmlh4s1ymt" path="res://assets/ElevenLabs_Background_removal.png" id="4_uwwtf"]
+
+[sub_resource type="StyleBoxTexture" id="answer_normal"]
+texture = ExtResource("4_uwwtf")
+region_rect = Rect2(93, 98, 578, 595)
+
+[sub_resource type="StyleBoxTexture" id="answer_pressed"]
+texture = ExtResource("4_uwwtf")
+region_rect = Rect2(93, 98, 578, 595)
+modulate_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="answer_hover"]
+texture = ExtResource("4_uwwtf")
+region_rect = Rect2(93, 98, 578, 595)
+modulate_color = Color(1.12, 1.12, 1.12, 1)
+
+[sub_resource type="StyleBoxTexture" id="answer_disabled"]
+texture = ExtResource("4_uwwtf")
+region_rect = Rect2(93, 98, 578, 595)
+modulate_color = Color(0.5, 0.5, 0.5, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="answer_focus"]
 
 [node name="MathCheck" type="Node2D" unique_id=2129573865]
 script = ExtResource("1_gmhh3")
@@ -17,26 +39,61 @@ scale = Vector2(3.3813684, 2.1542785)
 texture = ExtResource("2_114ae")
 
 [node name="Output" type="Label" parent="." unique_id=748767775]
+use_parent_material = true
 offset_left = 196.0
-offset_top = 203.0
-offset_right = 265.0
-offset_bottom = 226.0
-scale = Vector2(13.000245, 3.7407713)
+offset_top = 130.0
+offset_right = 1093.0
+offset_bottom = 267.0
+theme_override_font_sizes/font_size = 96
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="AnswerInput" type="LineEdit" parent="." unique_id=1842440268]
-offset_left = 262.00003
-offset_top = 530.0
-offset_right = 331.00003
-offset_bottom = 561.0
-scale = Vector2(9.56, 1.7599988)
+[node name="Answer1" type="Button" parent="." unique_id=1718150583]
+offset_left = 492.0
+offset_top = 314.0
+offset_right = 662.0
+offset_bottom = 438.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("answer_normal")
+theme_override_styles/pressed = SubResource("answer_pressed")
+theme_override_styles/hover = SubResource("answer_hover")
+theme_override_styles/disabled = SubResource("answer_disabled")
+theme_override_styles/focus = SubResource("answer_focus")
 
-[node name="Button" type="Button" parent="." unique_id=581521661]
-offset_left = 999.0
-offset_top = 525.0
-offset_right = 1016.0
-offset_bottom = 556.0
-scale = Vector2(4.310496, 2.2961617)
-text = "x"
+[node name="Answer2" type="Button" parent="." unique_id=2121485842]
+offset_left = 492.0
+offset_top = 462.0
+offset_right = 662.0
+offset_bottom = 586.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("answer_normal")
+theme_override_styles/pressed = SubResource("answer_pressed")
+theme_override_styles/hover = SubResource("answer_hover")
+theme_override_styles/disabled = SubResource("answer_disabled")
+theme_override_styles/focus = SubResource("answer_focus")
+
+[node name="Answer3" type="Button" parent="." unique_id=1550720534]
+offset_left = 492.0
+offset_top = 604.0
+offset_right = 662.0
+offset_bottom = 728.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.36, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("answer_normal")
+theme_override_styles/pressed = SubResource("answer_pressed")
+theme_override_styles/hover = SubResource("answer_hover")
+theme_override_styles/disabled = SubResource("answer_disabled")
+theme_override_styles/focus = SubResource("answer_focus")
 
 [connection signal="ready" from="." to="." method="_on_ready"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
