@@ -3,7 +3,8 @@ extends Control
 ## Imaginea meniului contine deja butoanele desenate. Butoanele reale stau exact
 ## peste ele si folosesc decupaje din aceeasi imagine, ca sa poata fi animate.
 
-const SHOP_SCENE: String = "res://shop.tscn"
+## Shop-ul si inventarul sunt acelasi ecran.
+const SHOP_SCENE: String = "res://inventory.tscn"
 const HOVER_SCALE: Vector2 = Vector2(1.05, 1.05)
 
 @onready var play_button: TextureButton = $MenuPanel/PlayButton

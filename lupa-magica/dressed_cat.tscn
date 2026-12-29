@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dressed_cat.gd" id="1_script"]
+
+[node name="DressedCat" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Color" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Clothes" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Hat" type="Sprite2D" parent="."]
+centered = false
