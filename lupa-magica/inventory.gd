@@ -6,6 +6,7 @@ signal outfit_changed
 
 const SAVE_FILE: String = "inventory.cfg"
 const ITEMS_DIR: String = "res://items/"
+const DEFAULT_COLOR: String = "pisica_portocalie"
 
 ## Salvarea sta in folderul jocului. Daca acolo nu se poate scrie, in user://.
 var save_path: String = ""
@@ -66,14 +67,9 @@ func _load_items() -> void:
 func _sort_by_price(a: ShopItem, b: ShopItem) -> bool:
 	return a.id < b.id if a.price == b.price else a.price < b.price
 
-## Pisica incepe cu prima culoare gratuita.
+## Pisica incepe cu DEFAULT_COLOR.
 func _default_outfit() -> Dictionary[int, String]:
-	var result: Dictionary[int, String] = {}
-	for item in available_items:
-		if item.category == ShopItem.Category.COLOR and item.price == 0:
-			result[item.category] = item.id
-			break
-	return result
+	return {ShopItem.Category.COLOR: DEFAULT_COLOR}
 
 func add_fish(amount: int) -> void:
 	total_fish += amount
