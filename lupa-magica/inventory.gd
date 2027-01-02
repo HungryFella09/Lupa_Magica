@@ -157,3 +157,11 @@ func _load_outfit(saved: Dictionary) -> void:
 		var item: ShopItem = get_item(item_id)
 		if item != null and is_bought(item_id):
 			outfit[item.category] = item_id
+
+func reset_progress() -> void:
+	total_fish = 0
+	bought_items.clear()
+	outfit = _default_outfit()
+	save_inventory()
+	fish_changed.emit(total_fish)
+	outfit_changed.emit()
