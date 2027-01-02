@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bnjmodmde3jy8" path="res://assets/MainMenuButton.png" id="3_menu"]
 [ext_resource type="FontFile" uid="uid://cyrpy6pksj0kr" path="res://assets/fonts/matcha_world.ttf" id="4_font"]
 [ext_resource type="Texture2D" uid="uid://cnp1ao1leojq7" path="res://assets/QuitButton.png" id="5_quit"]
+[ext_resource type="PackedScene" uid="uid://ut0cwkfjjfl6" path="res://reset_menu.tscn" id="6_nlkkf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play"]
 atlas = ExtResource("3_menu")
@@ -106,6 +107,9 @@ grow_vertical = 0
 texture_normal = SubResource("AtlasTexture_quit")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="ResetMenu" parent="." unique_id=1876062408 instance=ExtResource("6_nlkkf")]
+layout_mode = 1
 
 [connection signal="pressed" from="MenuPanel/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MenuPanel/ShopButton" to="." method="_on_shop_button_pressed"]
